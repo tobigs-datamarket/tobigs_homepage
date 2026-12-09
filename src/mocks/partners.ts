@@ -37,4 +37,5 @@ export const partners: Partner[] = [
   p('유가네닭갈비', 'yoogane'),
   p('Nexting', 'nexting'),
   p('ENDPLAN', 'endplan'),
+  p('Wello', 'wello'),
 ];
