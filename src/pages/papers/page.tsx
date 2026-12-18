@@ -2,8 +2,10 @@ import { useEffect, useState } from 'react';
 import Navbar from '@/components/feature/Navbar';
 import Footer from '@/components/feature/Footer';
 import SEO from '@/components/SEO';
-import { papersData as fallbackPapersData, type PaperYear } from '@/mocks/papers';
-import { fetchPapersFromSheet } from '@/services/papers';
+import { paperRows, type PaperYear } from '@/mocks/papers';
+import { fetchPapersFromSheet, groupPapers } from '@/services/papers';
+
+const fallbackPapersData = groupPapers(paperRows);
 
 const SITE_URL = import.meta.env.VITE_SITE_URL || 'https://example.com';
 
