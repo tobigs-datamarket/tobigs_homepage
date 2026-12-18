@@ -17,7 +17,11 @@ export function groupPapers(rows: PaperRow[]): PaperYear[] {
     const year = Number(row.year);
     if (!year || !row.title?.trim()) continue;
 
-    const { title, venue } = splitVenue(row.title);
+    // Conference 열이 있으면 그 값을, 비어 있으면 제목 끝 괄호를 학회명으로 쓴다
+    const split = splitVenue(row.title);
+    const conference = row.conference?.trim();
+    const title = conference ? row.title.trim() : split.title;
+    const venue = conference || split.venue;
     const member = row.member?.trim() ?? '';
     if (!yearMap.has(year)) yearMap.set(year, { year, items: [] });
     const items = yearMap.get(year)!.items;
@@ -40,5 +44,9 @@ export async function fetchPapersFromSheet(): Promise<PaperYear[]> {
     throw new Error('VITE_PAPERS_SHEET_CSV_URL 환경변수가 설정되지 않았습니다.');
   }
   const rows = await fetchSheetAsObjects(PAPERS_SHEET_CSV_URL);
-  return groupPapers(rows as unknown as PaperRow[]);
+  // 시트 헤더 대소문자(Conference/conference)에 상관없이 읽는다
+  const normalized = rows.map((row) =>
+    Object.fromEntries(Object.entries(row).map(([k, v]) => [k.toLowerCase(), v]))
+  );
+  return groupPapers(normalized as unknown as PaperRow[]);
 }
