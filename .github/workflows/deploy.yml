@@ -34,6 +34,7 @@ jobs:
           # 실제 값은 레포 Settings > Secrets and variables > Actions 에 등록합니다.
           VITE_SITE_URL: ${{ secrets.VITE_SITE_URL }}
           VITE_AWARDS_SHEET_CSV_URL: ${{ secrets.VITE_AWARDS_SHEET_CSV_URL }}
+          VITE_PAPERS_SHEET_CSV_URL: ${{ secrets.VITE_PAPERS_SHEET_CSV_URL }}
           VITE_MEMBERS_SHEET_CSV_URL: ${{ secrets.VITE_MEMBERS_SHEET_CSV_URL }}
           VITE_FAQ_SHEET_CSV_URL: ${{ secrets.VITE_FAQ_SHEET_CSV_URL }}
           VITE_NOTICES_SHEET_CSV_URL: ${{ secrets.VITE_NOTICES_SHEET_CSV_URL }}

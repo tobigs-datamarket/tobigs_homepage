@@ -21,6 +21,7 @@ const navItems: NavItem[] = [
     dropdown: [
       { label: '동아리원 목록', path: '/members' },
       { label: '수상 기록', path: '/awards' },
+      { label: '논문', path: '/papers' },
     ],
   },
   {
