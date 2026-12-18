@@ -37,7 +37,7 @@ export default function PapersPage() {
   const papersSchema = {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: "TOBIG's 논문",
+    name: "TOBIG's 논문 기록",
     numberOfItems: total,
     itemListElement: papersData.flatMap((yearData) =>
       yearData.items.map((item) => ({
@@ -54,7 +54,7 @@ export default function PapersPage() {
   return (
     <div className="min-h-screen bg-dark-900">
       <SEO
-        title="논문 | TOBIG's 투빅스"
+        title="논문 기록 | TOBIG's 투빅스"
         description="투빅스 동아리원들이 학회와 저널에 발표한 논문 목록입니다."
         keywords="투빅스 논문, 데이터분석 논문, AI 논문, 머신러닝 학회, 학술 실적"
         ogUrl={`${SITE_URL}/papers`}
@@ -66,7 +66,7 @@ export default function PapersPage() {
         <div className="max-w-4xl mx-auto px-4 md:px-6">
           <div className="text-center mb-12 md:mb-16">
             <span className="text-navy-400 text-xs font-semibold uppercase tracking-widest">Papers</span>
-            <h1 className="font-display font-bold text-3xl md:text-5xl text-white mt-3">논문</h1>
+            <h1 className="font-display font-bold text-3xl md:text-5xl text-white mt-3">논문 기록</h1>
           </div>
 
           {papersData.length === 0 ? (
